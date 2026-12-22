@@ -1,0 +1,123 @@
+% !TEX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+% ---------- 数式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% ---------- 図・表 ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- 参照 ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+% ---------- 定理環境 ----------
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\newtheorem{proposition}{命題}
+\newtheorem{lemma}{補題}
+\newtheorem{theorem}{定理}
+\newtheorem{remark}{注意}
+\newtheorem{example}{例}
+
+
+\crefname{definition}{定義}{定義}
+\crefname{proposition}{命題}{命題}
+\crefname{lemma}{補題}{補題}
+\crefname{theorem}{定理}{定理}
+\crefname{remark}{注意}{注意}
+\crefname{section}{第}{第}
+\creflabelformat{section}{#2#1節#3}
+\crefname{equation}{式}{式}
+\crefname{figure}{図}{図}
+
+% ---------- 論文の記法マクロ ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sym}{\mathbb{S}}              % 対称行列 S^n
+\newcommand{\Zmat}{\mathbb{Z}}              % Z行列 Z^m
+\newcommand{\Zzero}{\mathbb{Z}_0}           % 対角0のZ行列 Z^m_0
+\newcommand{\Dset}{\mathbb{D}}              % 対角行列 D^m
+\newcommand{\OD}{\mathbb{OD}}               % 非対角行列 OD^m
+\newcommand{\DHD}{\mathbb{DHD}}             % doubly hyperdominant
+\newcommand{\DD}{\mathbb{DD}}               % doubly dominant
+\newcommand{\one}{\bm{1}}                   % 全要素1ベクトル 1_m
+\newcommand{\T}{\mathsf{T}}                 % 転置
+\newcommand{\He}{\operatorname{He}}         % He{X} = X + X^T
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trace}{\operatorname{trace}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Pd}{P_{\mathrm{d}}}              % 対角への射影
+\newcommand{\Pod}{P_{\mathrm{od}}}            % 非対角への射影
+\newcommand{\slope}[2]{\mathrm{slope}[#1,#2]}
+\newcommand{\Phimn}{\bm{\Phi}^m_{\mu,\nu}}    % slope-restricted な繰り返し非線形性の集合
+\newcommand{\Phiodd}{\bm{\Phi}^m_{\mathrm{odd}}}
+\newcommand{\Md}{M_d} 
+\newcommand{\Mod}{M_{od}}    
+\newcommand{\Mtod}{M_{tod}}
+\newcommand{\Mmul}{\mathcal{M}}              % OZF乗数 M(M,mu,nu)
+\renewcommand{\proofname}{証明}
+
+\newcommand{\todo}[1]{\textcolor{blue}{\textbf{[TODO]} #1}}
+
+
+\title{}
+\author{和泉果穂}
+\date{2026年12月8日\ 研究会}
+
+\begin{document}
+\maketitle
+
+\section{数学的記法の一覧}
+本資料で使用する数学的記法は以下のとおりである．
+\begin{itemize}
+  \item $\R$，$\N$：実数全体，自然数全体
+  \item $\Sym^n$：$n\times n$ 対称行列全体
+  \item $\Zmat^m$：$m\times m$ の Z 行列全体
+  \item $\Zzero^m$：対角成分が 0 の $m\times m$ の Z 行列全体
+  \item $\Dset^m$：$m\times m$ 対角行列全体
+  \item $\OD^m$：$m\times m$ 非対角行列全体
+  \item $\DHD^m$：$m\times m$ の doubly hyperdominant 行列全体
+  \item $\DD^m$：$m\times m$ の doubly dominant 行列全体
+  \item $\one_m$：全要素が 1 の $m$ 次元ベクトル
+  \item $X^\T$：$X$ の転置
+  \item $\He\{X\} := X + X^\T$
+  \item $\|\cdot\|$：行列のスペクトルノルム
+  \item $\diag(\cdot)$，$\trace(\cdot)$，$\rank(\cdot)$：対角行列化，トレース，階数
+  \item $\Pd(\cdot)$，$\Pod(\cdot)$：対角部分への射影，非対角部分への射影
+  \item $\slope{\mu}{\nu}$：傾きが $[\mu,\nu]$ に制限された関数のクラス
+  \item $\Phimn$：$\slope{\mu}{\nu}$ に属する繰り返し非線形性の集合
+  \item $\Phiodd$：奇関数である繰り返し非線形性の集合
+  \item $\Mmul(M,\mu,\nu)$：OZF マルチプライア
+\end{itemize}
+
+\section{序論}\label{sec:intro}
+
+\begin{thebibliography}{9}
+\bibitem{ebihara_new} Y.~Ebihara, D.~Peaucelle, and S.~Tarbouriech.
+New interpretation of IQC-based dual LMIs disproving absolute stability.
+\bibitem{gyotoku_cdc} H.~Gyotoku, T.~Yuno, Y.~Ebihara, D.~Peaucelle, and S.~Tarbouriech.
+Detecting destabilizing nonlinearities in absolute stability analysis with static O'Shea--Zames--Falb multipliers.
+In \emph{Proc.\ CDC}, pp.~4633--4638, 2025.
+\bibitem{fetzer} M.~Fetzer and C.~W.~Scherer.
+Absolute stability analysis of discrete time feedback interconnections.
+\emph{IFAC-PapersOnLine}, 50(1):8447--8453, 2017.
+\bibitem{megretski} A.~Megretski and A.~Rantzer.
+System analysis via integral quadratic constraints.
+\emph{IEEE TAC}, 42(6):819--830, 1997.
+\bibitem{boyd} S.~Boyd and L.~Vandenberghe.
+\emph{Convex Optimization}. Cambridge University Press, 2004.
+\bibitem{Fazel2003}
+M.~Fazel, H.~Hindi, and S.~Boyd,
+Log-det heuristic for matrix rank minimization with applications to Hankel and Euclidean distance matrices,
+Proc.\ of the American Control Conference, pp.~2156--2162, 2003.
+\end{thebibliography}
+
+\end{document}
